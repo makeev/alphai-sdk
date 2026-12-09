@@ -614,6 +614,14 @@ asyncio.run(main())
   calls on the Free tier. Write-up with every response of the run:
   [Earnings week from the filings, not the headlines](https://dev.to/makeev/earnings-week-from-the-filings-not-the-headlines-one-script-on-a-free-api-key-l5d).
 
+## Agent Skills
+
+Working in a coding agent rather than a script? The same data reaches Codex, Claude Code, Cursor,
+GitHub Copilot and Gemini CLI through the [AlphAI MCP server](https://github.com/makeev/alphai-mcp).
+[makeev/alphai-holiday-skills](https://github.com/makeev/alphai-holiday-skills) adds four research
+workflows on top of it (portfolio check-up, insider conviction, back from break, guidance scorecard),
+installed with `npx skills add makeev/alphai-holiday-skills --skill '*'`.
+
 ## Errors
 
 All errors derive from `AlphaAIError`:
