@@ -81,7 +81,7 @@ files = ["src/alphai"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "examples/news_backtest"]
 asyncio_mode = "auto"
 markers = [
     "integration: hits the live api.alphai.io (needs ALPHAI_API_KEY); skipped by default",

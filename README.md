@@ -15,6 +15,9 @@ agents and trading bots.
 API reference: <https://api.alphai.io/api/schema/> · Developer guide:
 <https://alphai.io/developers>
 
+**Try it offline.** [Check a news backtest for look-ahead bias](https://github.com/makeev/alphai-sdk/tree/main/examples/news_backtest)
+with 156 NVDA and AMD articles. All you need is Python 3.10+.
+
 ## Install
 
 ```bash
@@ -102,7 +105,7 @@ with Client() as client:
         sort="ingested", cursor=cursor, symbol="NVDA", page_size=20, min_relevance=7
     )
     for article in page.results:
-        handle(article)  # article.original.created_at = when we received it
+        handle(article)  # article.original.created_at = when AlphAI received it
     save_cursor(page.next_cursor)  # always set; empty results = caught up
 
     # Ask the page, never the cursor: in this mode next_cursor is never null,
@@ -605,6 +608,9 @@ asyncio.run(main())
 
 ## Example projects
 
+- [**News backtest**](https://github.com/makeev/alphai-sdk/tree/main/examples/news_backtest) —
+  move the daily cutoff, filter by ticker and export the articles a backtest
+  would have included too early. The sample includes a CSV and needs no API key.
 - [**alphai-news-to-email**](https://github.com/makeev/alphai-news-to-email) —
   a small, deployable app that emails you a deduplicated digest of high-relevance
   news for your watchlist. Built entirely on this SDK.
